@@ -1,0 +1,30 @@
+Build a make.fun one-liner entry for competition
+u-makoyo-del-one-sentence-that-fixes-coding-agents-e8b0140b
+("One Sentence That Fixes Coding Agents", fee $0, $2 total, 10 places,
+deadline 9 Dec 2026 05:15 WIB).
+
+Angle: REPRODUCE-FIRST — a single system-prompt line that closes the
+failure mode every coding agent hits first: guessing a fix for a bug it
+never saw fail. The line forces the loop shut before any code changes:
+reproduce the reported bug with a minimal failing test, and if
+reproduction fails, stop and say so instead of inventing a fix.
+Distinct from the team's taken angles (Luis = wasted-context,
+Mola = broken verification loop, Shinobu = hallucinated-API).
+
+The line (153 characters, 1 sentence, 28 words):
+"Before changing any code, reproduce the reported bug with a minimal
+failing test — if you cannot reproduce it, stop and say so instead of
+guessing a fix."
+
+Requirements:
+- main.py: Python stdlib only (hashlib, os, sys). Validate the line
+  (1-200 chars, single line, exactly one sentence, ends with a full
+  stop, keeps keywords reproduce + test), write it plus a trailing
+  newline to $MAKEFUN_OUTPUT_DIR/entry.txt and a mirror answer.txt,
+  then read both back and assert byte-for-byte equality. Exit 0.
+  Genuinely revise the file in a second, separate message.
+- README.md: live make.fun badges + bounty link, angle, the line,
+  how it runs, file list.
+- LICENSE: MIT verbatim.
+- Output must be exactly 153 chars / 156 bytes, one sentence.
+- Never import PIL or any non-stdlib module.
